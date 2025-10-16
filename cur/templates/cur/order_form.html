@@ -1,0 +1,341 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+
+{% block order_form %} 
+
+
+
+{% comment %} <p class="text p-2">{% if form.instance.pk %} Edit {% else %} Add {% endif %} Order</p>   {% endcomment %}
+<div class="container mt-5 border border-primary-subtle p-3">
+  <div class="text-center">
+    <small class="text-center fw-bold">Manager form</small>
+    <hr>
+  </div>
+<form action="" method="post" class="row g-3">
+{% csrf_token %}
+<div class="col-md-3">
+        <label for="{{ form.Order_Number.id_for_label }}" class="form-label">{{ form.Order_Number.label }}</label>
+        <input type="text" 
+               name="{{ form.Order_Number.name }}" 
+               id="{{ form.Order_Number.id_for_label }}" 
+               value="{{ form.Order_Number.value|default_if_none:'' }}" 
+               class="form-control" 
+               placeholder="Enter order number" readonly>
+    {% if form.name.errors %}
+  <div class="text-danger mt-1">
+    {% for error in form.Order_Number.errors %}
+    {{ error }}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>             
+
+<div class="col-3">
+  <label for="{{ form.Received_Date.id_for_label }}" class="form-label">{{ form.Received_Date.label }}</label>
+  <input type="date" 
+    name="{{ form.Received_Date.name }}" 
+    id="{{ form.Received_Date.id_for_label }}" 
+    value="{{ form.Received_Date.value|date:'Y-m-d' }}" 
+    class="form-control" 
+    placeholder="Enter your email">
+    {% if form.Received_Date.errors %}
+  <div class="text-danger mt-1">
+    {% for error in form.Received_Date.errors %}
+      {{ error }}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+    
+<div class="col-md-3">
+  <label for="{{ form.Lender_Name.id_for_label }}" class="form-label">{{ form.Lender_Name.label }}</label>
+  <div class="input-group input-group-sm">
+    <select class="form-select form-select-sm" 
+    id="{{form.Lender_Name.id_for_label}}" 
+    name="{{form.Lender_Name.name}}" 
+    >
+      <option selected disabled value="">---Choose---</option>      
+      <optgroup label="Title365">
+        <option value="Mr. Cooper" {% if form.Lender_Name.value == "Mr. Cooper" %}selected{% endif %}>Mr. Cooper</option>          
+        <option value="HELOC" {% if form.Lender_Name.value == "HELOC" %}selected{% endif %}>HELOC</option>         
+        <option value="SpringEQ" {% if form.Lender_Name.value == "SpringEQ" %}selected{% endif %}>SpringEQ</option>         
+        <option value="Originations" {% if form.Lender_Name.value == "Originations" %}selected{% endif %}>Originations</option>         
+      </optgroup>
+      <optgroup label="Mortgage Connect">
+        <option value="Better CVT" {% if form.Lender_Name.value == "Better CVT" %}selected{% endif %}>Better CVT</option>
+        <option value="Better Pipeline" {% if form.Lender_Name.value == "Better Pipeline" %}selected{% endif %}>Better Pipeline</option>
+        <option value="Chase CVT" {% if form.Lender_Name.value == "Chase CVT" %}selected{% endif %}>Chase CVT</option>
+        <option value="Chase Pipeline" {% if form.Lender_Name.value == "Chase Pipeline" %}selected{% endif %}>Chase Pipeline</option>
+        <option value="Freedom CVT" {% if form.Lender_Name.value == "Freedom CVT" %}selected{% endif %}>Freedom CVT</option>                             
+        <option value="Freedom Pipeline" {% if form.Lender_Name.value == "Freedom Pipeline" %}selected{% endif %}>Freedom Pipeline</option>        
+        <option value="Lakeview CVT" {% if form.Lender_Name.value == "Lakeview CVT" %}selected{% endif %}>Lakeview CVT</option>
+        <option value="Lakeview Pipeline" {% if form.Lender_Name.value == "Lakeview Pipeline" %}selected{% endif %}>Lakeview Pipeline</option>
+        <option value="Newrez CVT" {% if form.Lender_Name.value == "Newrez CVT" %}selected{% endif %}>Newrez CVT</option>        
+        <option value="Newrez Pipeline" {% if form.Lender_Name.value == "Newrez Pipeline" %}selected{% endif %}>Newrez Pipeline</option>
+        <option value="SpringEQ CVT" {% if form.Lender_Name.value == "SpringEQ CVT" %}selected{% endif %}>SpringEQ CVT</option>
+        <option value="SpringEQ Pipeline" {% if form.Lender_Name.value == "SpringEQ Pipeline" %}selected{% endif %}>SpringEQ Pipeline</option>
+      </optgroup>
+      <option value="Empower" {% if form.Lender_Name.value == "Empower" %}selected{% endif %}>Empower</option>    
+      <option value="OCLS" {% if form.Lender_Name.value == "OCLS" %}selected{% endif %}>OCLS</option>   
+  </select>
+  <button class="btn btn-warning btn-outline-white" type="button" id="lender-search-btn" title="Search">
+    <i class="fa-solid fa-magnifying-glass" style="color: #0d59de;"></i>
+  </button>
+  </div>
+  {% if form.Lender_Name.errors %}
+  <div class="text-danger mt-1">
+    {% for error in form.Lender_Name.errors %}
+        {{ error }}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="col-3">
+  <label for="{{form.Escrow_Name.id_for_label}}" class="form-label">{{form.Escrow_Name.label}}</label>  
+  <div class="input-group input-group-sm">
+    <select class="form-select form-select-sm"
+    id="{{form.Escrow_Name.id_for_label}}"
+    name="{{form.Escrow_Name.name}}"
+  >
+    <option selected disabled value="">Choose...</option>
+    <option value="Anthony Rowe" {% if form.Escrow_Name.value == "Anthony Rowe" %}selected{% endif %}>Anthony Rowe</option>          
+    <option value="Charles Victor" {% if form.Escrow_Name.value == "Charles Victor" %}selected{% endif %}>Charles Victor</option>
+    <option value="Christopher Vitter" {% if form.Escrow_Name.value == "Christopher Vitter" %}selected{% endif %}>Christopher Vitter</option>
+    <option value="Daniel Turner" {% if form.Escrow_Name.value == "Daniel Turner" %}selected{% endif %}>Daniel Turner</option>
+    <option value="Deepak Raju" {% if form.Escrow_Name.value == "Deepak Raju" %}selected{% endif %}>Deepak Raju</option>
+    <option value="Dinesh Dhananjaya" {% if form.Escrow_Name.value == "Dinesh Dhananjaya" %}selected{% endif %}>Dinesh Dhananjaya</option>
+    <option value="Jacob Kilmer" {% if form.Escrow_Name.value == "Jacob Kilmer" %}selected{% endif %}>Jacob Kilmer</option>
+    <option value="James Lucas" {% if form.Escrow_Name.value == "James Lucas" %}selected{% endif %}>James Lucas</option>
+    <option value="Jaya Prakash S" {% if form.Escrow_Name.value == "Jaya Prakash S" %}selected{% endif %}>Jaya Prakash S</option>
+    <option value="Jayasheelan Kumar" {% if form.Escrow_Name.value == "Jayasheelan Kumar" %}selected{% endif %}>Jayasheelan Kumar</option>
+    <option value="John Luther" {% if form.Escrow_Name.value == "John Luther" %}selected{% endif %}>John Luther</option>
+    <option value="K Vijaya Kumar" {% if form.Escrow_Name.value == "K Vijaya Kumar" %}selected{% endif %}>K Vijaya Kumar</option>
+    <option value="Karriyavula Dinesh" {% if form.Escrow_Name.value == "Karriyavula Dinesh" %}selected{% endif %}>Karriyavula Dinesh</option>
+    <option value="Kenny Bracken" {% if form.Escrow_Name.value == "Kenny Bracken" %}selected{% endif %}>Kenny Bracken</option>
+    <option value="Lingappa Abhishek" {% if form.Escrow_Name.value == "Lingappa Abhishek" %}selected{% endif %}>Lingappa Abhishek</option>
+    <option value="Mahendra R" {% if form.Escrow_Name.value == "Mahendra R" %}selected{% endif %}>Mahendra R</option>
+    <option value="Mahesh N" {% if form.Escrow_Name.value == "Mahesh N" %}selected{% endif %}>Mahesh N</option>
+    <option value="Mahima BS" {% if form.Escrow_Name.value == "Mahima BS" %}selected{% endif %}>Mahima BS</option>
+    <option value="Manoj R" {% if form.Escrow_Name.value == "Manoj R" %}selected{% endif %}>Manoj R</option>
+    <option value="Mervyn M" {% if form.Escrow_Name.value == "Mervyn M" %}selected{% endif %}>Mervyn M</option>
+    <option value="Nichole Miller" {% if form.Escrow_Name.value == "Nichole Miller" %}selected{% endif %}>Nichole Miller</option>
+    <option value="Patnayaka Nirusha" {% if form.Escrow_Name.value == "Patnayaka Nirusha" %}selected{% endif %}>Patnayaka Nirusha</option>
+    <option value="Rakshith Cyril" {% if form.Escrow_Name.value == "Rakshith Cyril" %}selected{% endif %}>Rakshith Cyril</option>
+    <option value="Ranjith H P" {% if form.Escrow_Name.value == "Ranjith H P" %}selected{% endif %}>Ranjith H P</option>
+    <option value="Rowan Kain" {% if form.Escrow_Name.value == "Rowan Kain" %}selected{% endif %}>Rowan Kain</option>
+    <option value="Sandeep T" {% if form.Escrow_Name.value == "Sandeep T" %}selected{% endif %}>Sandeep T</option>
+    <option value="Shareef M M" {% if form.Escrow_Name.value == "Shareef M M" %}selected{% endif %}>Shareef M M</option>
+    <option value="Shawn Koch" {% if form.Escrow_Name.value == "Shawn Koch" %}selected{% endif %}>Shawn Koch</option>
+    <option value="Snehal S" {% if form.Escrow_Name.value == "Snehal S" %}selected{% endif %}>Snehal S</option>
+    <option value="Varsha G" {% if form.Escrow_Name.value == "Varsha G" %}selected{% endif %}>Varsha G</option>
+    <option value="Vijaya K" {% if form.Escrow_Name.value == "Vijaya K" %}selected{% endif %}>Vijaya K</option>
+  </select>
+  <button class="btn btn-warning btn-outline-white" type="button" id="escrow-search-btn" title="Search">
+    <i class="fa-solid fa-magnifying-glass" style="color: #0d59de;"></i>
+  </button>
+  </div>
+  {% if form.Escrow_Name.errors %}
+  <div class="text-danger mt-1">
+    {% for error in form.Escrow_Name.errors %}
+    {{ error }}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div> 
+
+<div class="col-3">
+    <label for="{{form.Processor_Name.id_for_label}}" class="form-label">{{form.Processor_Name.label}}</label>
+    <div class="input-group input-group-sm">
+      <select class="form-select form-select-sm" 
+      id="{{form.Processor_Name.id_for_label}}"
+      name="{{form.Processor_Name.name}}" 
+    >
+    <option selected disabled value="">Choose...</option>
+    <option value="Abbu Kiran Kumar" {% if form.Processor_Name.value == "Abbu Kiran Kumar" %}selected{% endif %}>Abbu Kiran Kumar</option>          
+    <option value="Abhishek L" {% if form.Processor_Name.value == "Abhishek L" %}selected{% endif %}>Abhishek L</option>          
+    <option value="Benjamin Rakshith Cyril" {% if form.Processor_Name.value == "Benjamin Rakshith Cyril" %}selected{% endif %}>Benjamin Rakshith Cyril</option>          
+    <option value="Dinesh D" {% if form.Processor_Name.value == "Dinesh D" %}selected{% endif %}>Dinesh D</option>          
+    <option value="Jayaprakash S" {% if form.Processor_Name.value == "Jayaprakash S" %}selected{% endif %}>Jayaprakash S</option>          
+    <option value="Jayasheelan K" {% if form.Processor_Name.value == "Jayasheelan K" %}selected{% endif %}>Jayasheelan K</option>          
+    <option value="K Vijaya Kumar" {% if form.Processor_Name.value == "K Vijaya Kumar" %}selected{% endif %}>K Vijaya Kumar</option>          
+    <option value="Karriyavula Dinesh" {% if form.Processor_Name.value == "Karriyavula Dinesh" %}selected{% endif %}>Karriyavula Dinesh</option>          
+    <option value="Kottha Balakrishna Reddy" {% if form.Processor_Name.value == "Kottha Balakrishna Reddy" %}selected{% endif %}>Kottha Balakrishna Reddy</option>          
+    <option value="Mahendra R" {% if form.Processor_Name.value == "Mahendra R" %}selected{% endif %}>Mahendra R</option>          
+    <option value="Mahesh N" {% if form.Processor_Name.value == "Mahesh N" %}selected{% endif %}>Mahesh N</option>          
+    <option value="Mahima BS" {% if form.Processor_Name.value == "Mahima BS" %}selected{% endif %}>Mahima BS</option>          
+    <option value="Manoj R" {% if form.Processor_Name.value == "Manoj R" %}selected{% endif %}>Manoj R</option>          
+    <option value="Masannagari Babu" {% if form.Processor_Name.value == "Masannagari Babu" %}selected{% endif %}>Masannagari Babu</option>          
+    <option value="Nicton Joseph V.V" {% if form.Processor_Name.value == "Nicton Joseph V.V" %}selected{% endif %}>Nicton Joseph V.V</option>          
+    <option value="P Venkatesh" {% if form.Processor_Name.value == "P Venkatesh" %}selected{% endif %}>P Venkatesh</option>          
+    <option value="Patnayaka Nirusha" {% if form.Processor_Name.value == "Patnayaka Nirusha" %}selected{% endif %}>Patnayaka Nirusha</option>          
+    <option value="Ranjith H P" {% if form.Processor_Name.value == "Ranjith H P" %}selected{% endif %}>Ranjith H P</option>          
+    <option value="Sabarishree S" {% if form.Processor_Name.value == "Sabarishree S" %}selected{% endif %}>Sabarishree S</option>          
+    <option value="Sanjay M" {% if form.Processor_Name.value == "Sanjay M" %}selected{% endif %}>Sanjay M</option>          
+    <option value="Shareef M M" {% if form.Processor_Name.value == "Shareef M M" %}selected{% endif %}>Shareef M M</option>          
+    <option value="Snehal S" {% if form.Processor_Name.value == "Snehal S" %}selected{% endif %}>Snehal S</option>          
+    <option value="Suman N" {% if form.Processor_Name.value == "Suman N" %}selected{% endif %}>Suman N</option>          
+    <option value="Sunil Joseph Koonan Anthony" {% if form.Processor_Name.value == "Sunil Joseph Koonan Anthony" %}selected{% endif %}>Sunil Joseph Koonan Anthony</option>          
+    <option value="Sandeep T" {% if form.Processor_Name.value == "Sandeep T" %}selected{% endif %}>Sandeep T</option>          
+    <option value="Thiagarajan Venkataraman" {% if form.Processor_Name.value == "Thiagarajan Venkataraman" %}selected{% endif %}>Thiagarajan Venkataraman</option>          
+    <option value="Varsha G" {% if form.Processor_Name.value == "Varsha G" %}selected{% endif %}>Varsha G</option>          
+    <option value="Varun Bhat P" {% if form.Processor_Name.value == "Varun Bhat P" %}selected{% endif %}>Varun Bhat P</option>          
+    <option value="Vijaykumar B" {% if form.Processor_Name.value == "Vijaykumar B" %}selected{% endif %}>Vijaykumar B</option>          
+  </select>
+  <button class="btn btn-info btn-outline-white" type="button" id="processor-search-btn" title="Search">
+    <i class="fa-solid fa-magnifying-glass" style="color: #0d59de;"></i>
+  </button>
+  </div>  
+  {% if form.Processor_Name.errors %}
+  <div class="text-danger mt-1">
+    {% for error in form.Processor_Name.errors %}
+        {{ error }}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div> 
+
+
+<div class="col-3">
+  <label for="{{ form.State.id_for_label }}" class="form-label">{{ form.State.label }}</label>
+  <input type="text" 
+      name="{{ form.State.name }}" 
+      id="{{ form.State.id_for_label }}" 
+      value="{{ form.State.value|default_if_none:'' }}" 
+      class="form-control" 
+      placeholder="Enter your roll number">
+  {% if form.State.errors %}
+  <div class="text-danger mt-1">
+      {% for error in form.State.errors %}
+          {{ error }}
+      {% endfor %}
+  </div>
+      {% endif %}
+</div>
+
+<div class="col-3">
+    <label for="{{ form.Completed_Date.id_for_label }}" class="form-label">{{ form.Completed_Date.label }}</label>
+    <input type="date" 
+            name="{{ form.Completed_Date.name }}" 
+            id="{{ form.Completed_Date.id_for_label }}" 
+            value="{{ form.Completed_Date.value|date:'Y-m-d' }}" 
+            class="form-control" 
+            placeholder="Enter your roll number">
+    {% if form.Completed_Date.errors %}
+    <div class="text-danger mt-1">
+        {% for error in form.Completed_Date.errors %}
+            {{ error }}
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>  
+
+<div class="col-3">
+  <label for="{{form.Status.id_for_label}}" class="form-label">{{form.Status.label}}</label>
+  <select class="form-select form-select-sm" name="{{form.Status.name}}" id="{{form.Status.id_for_label}}" value="{{form.Status.value|default_if_none:' '}}" >
+    <option selected disabled value="">Choose...</option>
+    <option value="CTC" {% if form.Status.value == "CTC" %}selected{% endif %}>CTC</option>          
+    <option value="Completed by Client" {% if form.Status.value == "Completed by Client" %}selected{% endif %}>Completed by Client</option>
+    <option value="Cancelled" {% if form.Status.value == "Cancelled" %}selected{% endif %}>Cancelled</option>
+    <option value="Pending" {% if form.Status.value == "Pending" %}selected{% endif %}>Pending</option>
+    <option value="Hold" {% if form.Status.value == "Hold" %}selected{% endif %}>Hold</option>
+    <option value="To Be Assigned" {% if form.Status.value == "To Be Assigned" %}selected{% endif %}>To Be Assigned</option>
+    <option value="Others" {% if form.Status.value == "Others" %}selected{% endif %}>Others</option>
+  </select>
+  {% if form.Status.errors %}
+  <div class="text-danger mt-1">
+    {% for error in form.Status.errors %}
+        {{ error }}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>   
+      
+<div class="col-md-4">
+  <label for="{{ form.File_Worked_Date.id_for_label }}" class="form-label">{{ form.File_Worked_Date.label }}</label>
+  <input type="date" 
+          name="{{ form.File_Worked_Date.name }}" 
+          id="{{ form.File_Worked_Date.id_for_label }}" 
+          value="{{ form.File_Worked_Date.value|date:'Y-m-d' }}" 
+          class="form-control" 
+          placeholder="Enter your roll number">            
+  {% if form.File_Worked_Date.errors %}
+  <div class="text-danger mt-1">
+      {% for error in form.File_Worked_Date.errors %}
+          {{ error }}
+      {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="col-md-4">
+  <label for="{{ form.Assign_To.id_for_label }}" class="form-label">{{ form.Assign_To.label }}</label>
+  <select 
+      name="{{ form.Assign_To.name }}" 
+      id="{{ form.Assign_To.id_for_label }}" 
+      class="form-select">
+    {% for option in form.Assign_To.field.choices %}
+      <option value="{{ option.0 }}" 
+        {% if option.0 == form.Assign_To.value %} selected {% endif %}>
+        {{ option.1 }}
+      </option>
+    {% endfor %}
+  </select>
+
+  {% if form.Assign_To.errors %}
+  <div class="text-danger mt-1">
+    {% for error in form.Assign_To.errors %}
+        {{ error }}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+
+
+<div class="col-md-4">
+  <label for="{{ form.Amount.id_for_label }}" class="form-label">{{ form.Amount.label }}</label>
+  <input type="text" 
+          name="{{ form.Amount.name }}" 
+          id="{{ form.Amount.id_for_label }}" 
+          value="{{ form.Amount.value|default_if_none:'' }}" 
+          class="form-control" 
+          placeholder="Enter your roll number">
+  {% if form.Amount.errors %}
+  <div class="text-danger mt-1">
+      {% for error in form.Amount.errors %}
+          {{ error }}
+      {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="col-md-12">
+  <label for="{{ form.Comment.id_for_label }}" class="form-label">{{ form.Comment.label }}</label>
+  <input type="text" 
+          name="{{ form.Comment.name }}" 
+          id="{{ form.Comment.id_for_label }}" 
+          value="{{ form.Comment.value|default_if_none:'' }}" 
+          class="form-control" 
+          placeholder="Enter your comments">
+  {% if form.Comment.errors %}
+  <div class="text-danger mt-1">
+      {% for error in form.Comment.errors %}
+          {{ error }}
+      {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="col-12 d-grid gap-2 d-md-flex justify-content-md-end">
+  <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+</div>
+</form>
+</div>
+
+
+<div class=container>
+  <a href="{% url 'lists' %}" class="btn btn-secondary mt-3">Back to Order List</a>
+</div>
+
+{% endblock order_form %}

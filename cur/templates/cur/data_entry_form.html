@@ -1,0 +1,249 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+
+{% block data_entry_from %}
+
+
+
+<div class="container bordered mt-3">
+  <div class='text-center text-success fw-bold'>
+    <small>| Data Entry Form |</small>
+    <hr class="DataEntry-dark-hr">
+  </div>
+      {% if messages %}
+        <div class="mt-2">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+  <form method="post"  novalidate class="row g-3">
+    {% csrf_token %}
+
+
+    <div class="col-md-3">
+      <!-- Label on top -->
+      <h5 class="col-form-label-sm fw-bold">Order Number</h5>
+      <label 
+        for="{{ form.Order_Number.id_for_label }}" 
+        class="form-label col-form-label-sm"
+        {{ form.Order_Number.label }}
+      >
+      </label>
+
+      <!-- Input/value below -->
+      <small>{{ form.Order_Number }}</small>
+
+      {% if form.Order_Number.errors %}
+        <div class="text-danger">
+          {{ form.Order_Number.errors.0 }}
+        </div>
+      {% endif %}
+    </div>
+
+
+    <div class="col-md-3">
+      <label for="{{form.Received_Date.id_for_label}}" class="form-label col-form-label-sm fw-bold">{{form.Received_Date.label}}</label>
+      <input type="text" name="{{form.Received_Date.name}}" id="{{form.Received_Date.id_for_label}}" value="{{ form.Received_Date.value|date:'m-d-Y' }}" class="form-control form-control-sm" readonly>
+
+        <!-- Hidden actual field posted to server in ISO format (YYYY-MM-DD) -->
+        <input type="hidden"
+         name="{{ form.Received_Date.name }}"
+         id="{{ form.Received_Date.id_for_label }}"
+         value="{{ form.Received_Date.value|date:'Y-m-d' }}">
+    </div>
+
+
+    <div class="col-md-3">
+      <label for="{{form.Lender_Name.id_for_label}}" class="form-label col-form-label-sm fw-bold">{{form.Lender_Name.label}}</label>    
+      <div class="input-group input-group-sm">
+      <select class="form-select form-select-sm"
+      id="{{ form.Lender_Name.id_for_label }}"
+      name="{{ form.Lender_Name.name }}"
+      >
+      <option selected disabled value="">Choose---</option>
+
+        <!-- Title365 group -->
+      <optgroup label="Title365">
+        {% for opt in title365_lenders %}
+          <option value="{{ opt }}"
+            {% if form.Lender_Name.value == opt %}selected{% endif %}
+            {% if allowed_lenders and opt not in allowed_lenders %}disabled{% endif %}>
+            {{ opt }}
+          </option>
+        {% endfor %}
+      </optgroup>
+      
+      <!-- Mortgage Connect group -->
+      <optgroup label="Mortgage Connect">
+        {% for opt in mortgage_connect_lenders %}
+          <option value="{{ opt }}"
+            {% if form.Lender_Name.value == opt %}selected{% endif %}
+            {% if allowed_lenders and opt not in allowed_lenders %}disabled{% endif %}>
+            {{ opt }}
+          </option>
+        {% endfor %}
+      </optgroup>
+
+      <!-- No Sub Client -->
+      <optgroup label="Client">
+        {% for opt in client %}
+          <option value="{{ opt }}"
+            {% if form.Lender_Name.value == opt %}selected{% endif %}
+            {% if allowed_lenders and opt not in allowed_lenders %}disabled{% endif %}>
+            {{ opt }}
+          </option>
+        {% endfor %}
+      </optgroup>    
+    </select>
+
+    {% if form.Lender_Name.errors %}
+    <div class="text-danger mt-1">
+      {{ form.Lender_Name.errors.0 }}
+    </div>
+    {% endif %}    
+  </div>
+  </div>
+
+<div class="col-md-3">
+  <label for="{{ form.Escrow_Name.id_for_label }}" class="form-label col-form-label-sm fw-bold">
+    {{ form.Escrow_Name.label }}
+  </label>
+  <div class="input-group input-group-sm">
+    <select id="{{ form.Escrow_Name.id_for_label }}" name="{{ form.Escrow_Name.name }}" class="form-select form-select-sm">
+      {% comment %} <option value="" disabled {% if not form.Escrow_Name.value %}selected{% endif %}>Choose---</option> {% endcomment %}
+      <option selected disabled value="">Choose---</option>      
+
+      {% for e in escrow_list %}
+        <option value="{{ e }}"
+          {% if escrow_name and e == escrow_name %}selected{% endif %}
+          {% if escrow_name and e != escrow_name %}disabled{% endif %}>
+          {{ e }}
+        </option>
+      {% endfor %}
+    </select>
+
+    {% if form.Escrow_Name.errors %}
+      <div class="text-danger mt-1">
+        {{ form.Escrow_Name.errors.0 }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="col-md-3">
+  <label for="{{ form.Processor_Name.id_for_label }}" class="form-label col-form-label-sm fw-bold">
+    {{ form.Processor_Name.label }}
+  </label>
+  <div class="input-group input-group-sm">
+    <select id="{{ form.Processor_Name.id_for_label }}" name="{{ form.Processor_Name.name }}" class="form-select form-select-sm">
+      <option value="" disabled {% if not form.Processor_Name.value %}selected{% endif %}>Choose---</option>
+
+      {% for p in processor_list %}
+        <option value="{{ p }}"
+          {% if form.Processor_Name.value == p %}selected{% endif %}
+          {% comment %}
+            If view provided processor_name: enable only that processor (but still allow the currently selected form value).
+            If processor_name is None => no restriction (all enabled).
+          {% endcomment %}
+          {% if processor_name and p != processor_name and form.Processor_Name.value != p %}disabled{% endif %}>
+          {{ p }}
+        </option>
+      {% endfor %}
+    </select>
+
+    {% if form.Processor_Name.errors %}
+      <div class="text-danger mt-1">
+        {{ form.Processor_Name.errors.0 }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+  <div class="col-md-3">
+    <label for="{{ form.State.id_for_label }}" class="form-label col-form-label-sm fw-bold">
+      {{ form.State.label }}
+    </label>
+    <input
+      type="text"
+      name="{{ form.State.name }}"
+      id="{{ form.State.id_for_label }}"
+      value="{{ form.State.value|default_if_none:'' }}"
+      class="form-control form-control-sm"
+      placeholder="state"
+    >
+  </div>
+
+  {% comment %} <div class="col-md-3">
+    <label for="{{form.Completed_Date.id_for_label}}" class="form-label col-form-label-sm fw-bold">{{form.Completed_Date.label}}</label>
+    <input type="date" name="{{form.Completed_Date.name}}" id="{{form.Completed_Date.id_for_label}}" value="{{form.Completed_Date.value|date:'Y-m-d'}}" class="form-control form-control-sm">
+  </div> {% endcomment %}
+
+  <div class="col-md-3">
+    <label for="{{form.Status.id_for_label}}" class="form-label col-form-label-sm fw-bold">{{form.Status.label}}</label>
+    <select class="form-select form-select-sm" name="{{form.Status.name}}" id="{{form.Status.id_for_label}}" value="{{form.Status.value|default_if_none:''}}" >
+      <option value="" disabled >Choose---</option>      
+        <option value="CTC" {% if form.Status.value == "CTC" %}selected{% endif %}>CTC</option>          
+        <option value="Completed by Client" {% if form.Status.value == "Completed by Client" %}selected{% endif %}>Completed by Client</option>
+        <option value="Cancelled" {% if form.Status.value == "Cancelled" %}selected{% endif %}>Cancelled</option>
+        <option value="Pending" {% if form.Status.value == "Pending" %}selected{% endif %}>Pending</option>
+        <option value="Hold" {% if form.Status.value == "Hold" %}selected{% endif %}>Hold</option>
+        <option value="Others" {% if form.Status.value == "Others" %}selected{% endif %}>Others</option>
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <label for="{{form.File_Worked_Date.id_for_label}}" class="form-label col-form-label-sm fw-bold">{{form.File_Worked_Date.label}}</label>
+    <input type="text" name="{{form.File_Worked_Date.name}}" id="{{form.File_Worked_Date.id_for_label}}" value="{{form.File_Worked_Date.value|date:'Y-m-d'}}" class="form-control form-control-sm" readonly>
+
+    <!-- Hidden ISO value for POST (only include if there is a value) -->
+    {% if form.File_Worked_Date.value %}
+      <input type="hidden"
+            name="{{ form.File_Worked_Date.name }}"
+            id="{{ form.File_Worked_Date.id_for_label }}"
+            value="{{ form.File_Worked_Date.value|date:'Y-m-d' }}">
+    {% endif %}    
+  </div>
+
+  <!-- New Comment Input (left) -->
+  <div class="col-md-3">
+    <label for="{{ form.Comment.id_for_label }}" class="form-label col-form-label-sm fw-bold">
+      New Comment
+    </label>
+    {{ form.Comment }}
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label col-form-label-sm fw-bold">Comment History</label>
+    <ul class="list-group">
+      {% for hist in object.comment_history.all %}
+        <li class="list-group-item text-dark custom-bg-color">
+          <small class="text-muted text-sm text-warning fw-bold">{{ hist.created_at_local|date:"b-d-Y g:i:s A" }}</small><br>
+          {{ hist.comment }}
+        </li>
+      {% empty %}
+        <li class="list-group-item text-muted">No previous comments</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">
+      {% if form.instance.pk %}Update{% else %}Create{% endif %}
+    </button>
+    <a href="{% url 'MyOrderForm' %}" class="btn btn-secondary">
+      Back to My Order
+    </a>
+  </div>
+</form>
+</div>
+
+
+<div class="small text-muted mb-1">
+  user={{ request.user.username }} | uname={{ request.user.username|lower }} |
+  allowed={{ allowed_lenders }} | escrow={{ escrow_name }} | form_lender={{ form.Lender_Name.value }} | form_escrow={{ form.Escrow_Name.value }}
+</div>
+{% endblock data_entry_from %}
+

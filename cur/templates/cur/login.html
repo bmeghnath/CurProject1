@@ -1,0 +1,48 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+
+{% block content2 %}
+  <!-- full‑width hero with background -->
+  <div class="w-100" style="
+         background: url('{% static 'cur/images/theme.jpg' %}') no-repeat center center;
+         background-size: cover;
+         padding: 4rem 0;
+       ">
+
+<div class="container">
+ <div class="row my-2">
+  <div class="col-sm-4 offset-sm-2 bg-light">
+   <h3>Login</h3>
+   <hr>
+        {% if messages %}
+    <ul class="messages list-unstyled">
+        {% for message in messages %}
+            <li class="alert alert-success">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}  
+   <form action="" method="post" novalidate class="shadow p-5">
+    {% csrf_token %}
+    <div class="container">
+        <img class="d-block mx-auto" src="{% static 'cur/images/teglogo.png' %}" alt="Teglogo" width="90" height="24">
+    </div> 
+    {% for fm in form %}
+    <div class="form-group">
+        {{fm.label_tag }} {{fm}} <small class="text-danger">{{ fm.errors|striptags }}</small> 
+        <br>
+    </div>
+    {% endfor %}
+    <small><a href="{% url 'password_reset' %}">Forgot Password ?</a></small> <br>
+    <input type="submit" class="btn btn-primary mt-4" value="Login">
+    <br>
+    {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+            <p class="alert alert-danger my-3">{{error}}</p>
+        {% endfor %}
+    {% endif %}  
+   </form>
+  </div>
+ </div>
+</div>
+{% endblock content2 %}
+

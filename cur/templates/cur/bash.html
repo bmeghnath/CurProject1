@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'cur/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'cur/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'cur/css/cur.css' %}">       
+</head>
+<body>
+<nav class="navbar navbar-expand-xl  navbar-dark bg-secondary">
+  <a class="navbar-brand" href="#">
+    <img src="{% static 'cur/images/teglogo.png' %}" alt="Teglogo" width="90" height="24">
+  </a>
+     <div class="container">
+       <a class="navbar-brand" href="">Curative Dashboard</a>
+       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+         <span class="navbar-toggler-icon"></span>
+       </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                      <li class="nav-item">
+                      <a class="dropdown-item" href="#">Home
+                        <i class="fa-solid fa-house"></i>
+                      </a>
+                      </li>
+                    </ul>     
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <!-- other items left of it would go here if needed -->
+      {% if request.user.is_authenticated %}             
+      <li class="nav-item dropdown">
+        <a class="nav-link text-white" href="#" id="fashionDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <span><i class="fa-solid fa-users-viewfinder"></i> View Order</span>
+        </a>
+      <div class="dropdown-menu mega-menu mt-2 p-4" aria-labelledby="fashionDropdown">
+          <div class="row">
+            <div class="col-3">
+              <small><strong>User Related</strong></small>                  
+              <a href="{% url 'MyOrderForm' %}">My Order</a>
+              <a href="{% url 'DataEntryForm' %}">Data Entry Form</a>
+              {% if not is_executive %}
+              <a href="{% url 'upload_data' %}">Upload Data</a>
+              {% endif %}
+              <hr>
+              <small><strong>Login Related</strong></small>                  
+              <a href="{% url 'dashboard' %}">Dashboard </a>
+              <a href="{% url 'lists' %}">Order List</a>
+              <a href="{% url 'invoice' %}">Invoice Download</a>
+              <a href="{% url 'passwordchange' %}">Change Password</a>                                 
+            </div>
+            <div class="col-3">              
+              <small><strong>Pending Queue</strong></small>                 
+              <a href="{% url 'lists' %}?status=To Be Assigned"><i class="fa-solid fa-hourglass-half"></i> All Curative Pending</a>
+              <a href="#">NA</a>
+              <a href="#">NA</a>
+              <hr>
+              <small><strong>Special Queue</strong></small>
+              <a href="#">All Curative Unassigned</a>
+              <a href="#">ALL Follow‑up Curative</a>              
+            </div>
+        <div class="col-3">     
+          <small><strong>Completed Queue</strong></small>                
+          <a href="{% url 'lists' %}?status=CTC"><i class="fa-solid fa-rectangle-list"></i> All Curative Completed</a>
+          <a href="#">NA</a>
+          <a href="#">NA</a>
+          <hr>
+          <small><strong>Next Day Follow-up</strong></small>
+          <a href="{% url 'vic-followup' %}">Duration</a>
+          <a href="#">NA</a>           
+        </div>
+        <div class="col-3">
+          <small><strong>Cancelled Queue</strong></small>          
+          <a href="{% url 'lists' %}?status=Cancelled"><i class="fa-solid fa-xmark" style="color: #e1051b;"></i> All Curative Cancelled</a>
+          <a href="#">NA</a>
+          <a href="#">NA</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  </ul>
+</li>
+</div>
+<div class="collapse navbar-collapse" id="navbarSupportedContent">           
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+    <li class="nav-item dropdown mx-2">
+      <a class="nav-link  text-white" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+       <i class="fa-solid fa-circle-user fa-xl" style="color: #74C0FC;"></i>
+          <span class="fw-semibold">{{ request.user.username|capfirst }}</span>
+          <i class="fa-solid fa-caret-down ms-1"></i>
+      </a>
+      <ul class="dropdown-menu" aria-labelledby="profileDropdown">
+        <li><a class="dropdown-item" href="{% url 'my_profile' %}"><small><i class="fa-solid fa-id-badge"></i> My Profile</small>
+        <li><a class="dropdown-item" href="{% url 'dashboard' %}"><small><i class="fa-solid fa-chart-line"></i> Dashboard</small></a></li>
+        <li><a class="dropdown-item" href="{% url 'lists' %}"><small><i class="fa-solid fa-list"></i> Order List</small></a></li>
+        <li><a class="dropdown-item" href="{% url 'invoice' %}"><small><i class="fa-solid fa-download"></i> Invoice Download</small></a></li>
+        <li><a class="dropdown-item" href="{% url 'passwordchange' %}"><small><i class="fa-solid fa-unlock-keyhole"></i> Change Password</small></a></li>
+        <li>                        
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="dropdown-item right-center">
+          <small><i class="fa-solid fa-right-from-bracket fa-rotate-270"></i> Logout</small>
+        </button>
+      </form>
+      </li>
+    </ul>
+  </li>      
+  {% else %}
+  <li class="nav-item mx-2">
+  <a href="{% url 'login' %}" class="nav-link text-white">
+    <i class="fa-solid fa-right-to-bracket me-1"></i>Login
+  </a>             
+  </li>
+  <li class="nav-item mx-2">
+    <a href="{% url 'customerregistration' %}" class="nav-link text-white">Signup
+  <i class="fa-solid fa-user-plus"></i>
+    </a>
+  </li>
+  {% endif %}
+
+{% if request.user.is_authenticated %}            
+<li class="nav-item dropdown mx-2">
+  <a
+    class="nav-link text-white dropdown-toggle"
+    href="#"
+    id="settingsDropdown"
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+  >
+    <i class="fa-solid fa-gear"></i>
+  </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="settingsDropdown">
+    <a class="dropdown-item d-flex align-items-center" href="{% url 'stafflist' %}">
+      <i class="fa-solid fa-user me-2"></i>
+      <small>Staff Setup</small>      
+    </a>
+  </ul>
+</li>
+{% endif %}
+</ul>
+</div>
+</ul>
+</div>
+</div>
+</div>    
+</nav>
+
+{% block content1 %} {% endblock content1 %}
+{% block content2 %} {% endblock content2 %}
+{% block PasswordChange %} {% endblock PasswordChange %}
+{% block PasswordChangeDone %} {% endblock PasswordChangeDone %}
+{% block Password_Reset %} {% endblock Password_Reset %}
+{% block password_reset_done %} {% endblock password_reset_done %}
+{% block Password_Reset_Confirm %} {% endblock Password_Reset_Confirm %}
+{% block password_reset_complete %} {% endblock password_reset_complete %}
+{% block order-entry-form %} {% endblock order-entry-form %}
+{% block order-form %} {% endblock order-form %}
+{% block invoice %} {% endblock invoice %}
+{% block upload_data %} {% endblock upload_data %}
+{% block my_order %} {% endblock my_order %}
+{% block order_form %} {% endblock order_form %}
+{% block data_entry_from %} {% endblock data_entry_from %}
+{% block staffs_list %} {% endblock staffs_list %}
+{% block user_profile %} {% endblock user_profile %}
+{% block user_profile_edit %} {% endblock user_profile_edit %}
+{% block my_profile %} {% endblock my_profile %}
+{% block dashboard %} {% endblock dashboard %}
+{% block my_order_detail %} {% endblock my_order_detail %}
+{% block vic_followup %} {% endblock vic_followup %}
+
+
+
+<script src="{% static 'cur/js/jquery.js' %}"></script>
+<script src="{% static 'cur/js/popper.js' %}"></script>
+<script src="{% static 'cur/js/all.min.js' %}"></script>
+<script src="{% static 'cur/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'cur/js/chart.js' %}"></script>   <!-- Chart.js lib -->
+<script src="{% static 'cur/js/script.js' %}"></script>
+</body>
+</html> 

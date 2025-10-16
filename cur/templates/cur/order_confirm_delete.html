@@ -1,0 +1,14 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+
+
+{% block order-form %}
+<div class="container mt-3">
+<h3>Please confirm: Do you want to delete this "{{ order.Order_Number }}" ?</h3>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger mt-3">Yes, delete</button>
+    <a href="{% url 'lists' %}" class="btn btn-secondary mt-3">Cancel</a>
+</form>
+</div>
+{% endblock order-form %}

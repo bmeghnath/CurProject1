@@ -1,0 +1,187 @@
+
+body {
+    background-color: #8c8c8c;
+    color: white;
+    padding: 5px;
+    border: 1px solid black;    
+    position: relative;    
+}
+
+/* Make dropdown menus always appear above sticky headers */
+.dropdown-menu {
+  z-index: 9999 !important; /* higher than sticky header */
+}
+
+/* pseudo-element se page ke right edge par line */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;              /* line ki motai */
+  background-color: #000;  /* line ka color */
+  pointer-events: none;    /* click events ko block na kare */
+}
+
+
+.nav-item {
+    color: white;
+}
+
+/* Place in cur.css */
+.navbar-nav .dropdown:hover > .dropdown-menu {
+  display: block;
+}
+
+.table thead th {
+  font-weight: normal;
+  font-size: 0.875rem; /* same as .small */
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: #212529 !important; /* or whatever your text color is */
+}
+
+
+td.details-control {
+  background: url('https://datatables.net/examples/resources/details_open.png') no-repeat center center;
+  cursor: pointer;
+}
+tr.shown td.details-control {
+  background: url('https://datatables.net/examples/resources/details_close.png') no-repeat center center;
+}
+
+
+
+/* Mega‑menu on hover */
+.navbar .dropdown:hover > .dropdown-menu {
+  display: block;
+}
+.mega-menu {
+  width: 800px;             /* adjust width as needed */
+  padding: 1rem;
+}
+.mega-menu .col {
+  vertical-align: top;
+}
+.mega-menu h6 {
+  font-weight: bold;
+  margin-bottom: .5rem;
+}
+.mega-menu a {
+  display: block;
+  padding: .25rem 0;
+  color: #333;
+}
+.mega-menu a:hover {
+  text-decoration: none;
+  color: #007bff;
+}
+
+/* Center the mega‑menu under its toggle */
+.navbar .dropdown .mega-menu {
+  position: absolute;        /* pop out of normal flow */
+  left: 50% !important;      /* start at half of parent */
+  transform: translateX(-50%) !important; /* shift back by half its own width */
+  width: 900px;              /* jitni width chahiye adjust karo */
+  max-width: 95vw;           /* responsive fallback */
+}
+
+/* Ensure its parent <li> ye position relative ho */
+.navbar .nav-item.dropdown {
+  position: relative;
+}
+
+/* Mega‑menu light background */
+.navbar .dropdown .mega-menu {
+  background-color: #8eb8e2 !important;  /* Bootstrap-light gray */
+  border: 1px solid rgba(0,0,0,0.1) !important; /* halki border */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+}
+
+/* Mega‑menu smaller font */
+.navbar .dropdown .mega-menu {
+  font-size: 0.85rem;   /* adjust value as you like */
+}
+
+/* If headings bhi chote chahiye to */
+.navbar .dropdown .mega-menu h6 {
+  font-size: 0.9rem;
+}
+
+/* Data Entry form data_entry_form.html beautification */
+.DataEntry-dark-hr{
+  border: none;
+  height: 10px;
+  background-color: #000000;
+  margin: 1;
+}
+
+.font-9 {
+ font-size: small;
+ font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.custom-bg-color{
+  background-color: rgb(136, 182, 228);
+  font-size: small;
+  text-decoration-color: #000000;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+
+/* cur.css Dashboard.html Lenderwise summary*/
+.table-compact td,
+.table-compact th {
+  padding: 0.25rem 0.5rem;
+font-size: small;
+}
+
+
+/* ensure chart uses the CSS height */
+#statusBarChart {
+  width: 100%;
+  height: 300px;        /* prefer explicit height for predictable layout */
+  max-height: 300px;
+  display: block;
+}
+
+/* center & restrict overall widget width */
+.chart-widget {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* small card body already ok — you can tighten if needed */
+.card-body.small { padding: .4rem; font-size: .82rem; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

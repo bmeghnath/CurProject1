@@ -1,0 +1,200 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+
+
+
+{% block vic_followup %}
+<!-- ########################followup#################################### -->
+<div class="table-responsive" style="max-height: 300px; overflow-y: auto;">  
+  <h5>Next Follow-Up Details [ <i class="fa-solid fa-person-running fa-bounce" style="color: #0353dd;"></i> ]</h5>
+  <table class="table table-sm table-bordered small">
+    <thead class="table-light sticky-top">
+      <tr>
+        <th class="text-white bg-secondary">Lender</th>
+        <th class="text-white bg-secondary">Order #</th>
+        <th class="text-white bg-secondary">Last Updated</th>
+        <th class="text-white bg-secondary">Next Follow-Up</th>
+        <th class="text-white bg-secondary">Total Duration</th>
+      </tr>
+    </thead>
+    
+    <tbody>
+      {% for order in followup_orders %}
+      <tr>
+        <td>{{ order.Lender_Name }}</td>
+        <td>
+           <a href="{% url 'lists' %}" class="text-dark">{{ order.Order_Number }}</a>
+        </td>
+        <td>{{ order.update_at|date:"b-d-Y g:i:s A" }}</td>
+        <td>{{ order.computed_followup|date:"b-d-Y g:i:s A" }}</td>
+        <td>{{ order.total_duration }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" class="text-center text-muted">No follow-ups needed</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<!-- ########################Summary Lenderwise Summary #################################### -->
+
+<div class="mt-3">
+  <div class="table-responsive">
+    <table class="table table-bordered table-sm text-center align-middle">
+
+      <!-- Top row: big title left, small dropdown on right -->
+      <thead class="table-light">
+        <tr>
+          <!-- total columns = 3 (Lender, Status, Year) + 12 months = 15 -->
+          <th colspan="13" class="text-center bg-primary align-middle fw-bold">Lender & Month-wise Total CTC  <i class="fa-brands fa-web-awesome fa-fade" style="color: #FFD43B;"></i></th>
+          <th colspan="2" class="text-end bg-warning">
+            <div class="dropdown d-inline-block">
+              <button class="btn btn-sm btn-outline-secondary dropdown-toggle fw-bold bg-light text-sm" type="button" id="lenderDropdownTop" data-bs-toggle="dropdown" aria-expanded="false">
+                {{ selected_lender|default:"Select Lender" }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="lenderDropdownTop">
+                <li><a class="dropdown-item small {% if not selected_lender %}active{% endif %}" href="{% url 'vic-followup' %}">All Lenders</a></li>
+                {% for lender in lenders %}
+                  <li>
+                    <a class="dropdown-item small {% if lender == selected_lender %}active{% endif %}"
+                       href="{% url 'vic-followup' %}?lender={{ lender|urlencode }}">
+                      {{ lender }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </th>
+        </tr>
+
+        <!-- Column headers -->
+        <tr>
+          <th class="bg-white text-start text-sm">Lender</th>
+          <th class="bg-white text-sm">Status</th>
+          <th class="bg-white text-sm">Year</th>
+          {% for m in months %}
+            <th class="bg-white small">{{ m }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+
+    <tbody>
+      {% comment %}
+        rows = [
+          {'lender': 'Chase CVT', 'status':'CTC', 'year':2025, 'values':[...12 ints...]},
+          ...
+        ]
+        We will group by status, then by year.
+      {% endcomment %}
+
+      {% regroup rows by status as status_groups %}
+
+      {% if status_groups %}
+        {% for status_group in status_groups %}
+          {# group.list = all rows for this status #}
+          {% regroup status_group.list by year as year_groups %}
+
+          {% for yg in year_groups %}
+            {% for item in yg.list %}
+              <tr>
+                {# 1) lender cell — always printed (no rowspan) #}
+                <td class="text-start small">{{ item.lender }}</td>
+
+                {# 2) status cell — only on the very first row of this status_group #}
+                {% if forloop.parentloop.first and forloop.first %}
+                  <td rowspan="{{ status_group.list|length }}" class="text-center align-middle small">
+                    {{ status_group.grouper }}
+                  </td>
+                {% endif %}
+
+                {# 3) year cell — only on the first row of this year-group #}
+                {% if forloop.first %}
+                  <td rowspan="{{ yg.list|length }}" class="text-center align-middle small">
+                    {{ yg.grouper }}
+                  </td>
+                {% endif %}
+
+                {# 4) month value cells (12 values expected) #}
+                {% for v in item.values %}
+                  <td class="small">{{ v|default:0 }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          {% endfor %}
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="15" class="text-center text-muted">No data available</td>
+        </tr>
+      {% endif %}
+    </tbody>
+
+      <!-- Footer: totals per month -->
+      <tfoot class="table-light">
+        <tr>
+          <th colspan="3" class="text-center small bg-primary">Total</th>
+          {% for t in totals %}
+            <th class="small bg-primary">{{ t|default:0 }}</th>
+          {% endfor %}
+        </tr>
+      </tfoot>
+
+    </table>
+  </div>
+</div>
+
+
+<!-- ########################CTC Details #################################### -->
+<div style="overflow:visible;">
+  <table class="table table-sm text-center mb-0" style="table-layout: fixed; width: 420px; margin:0;">
+  <div class="col-3 text-center text-dark fw-bold">   
+    <h6>CTC Details
+      <small class="text-muted"> <i class="fa-solid fa-info fa-fade" style="color:#0045bd"></i></small>
+    </h6>
+    </div>    
+    <thead>
+      <tr>
+        <th colspan="3" class="text-end align-middle">
+          <div class="dropdown d-inline-block">
+            <button class="btn btn-warning dropdown-toggle btn-sm" type="button" id="lenderDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              {{ selected_lender|default:"All Lenders" }}
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="lenderDropdown">
+              <li>
+                <a class="dropdown-item{% if not selected_lender %} active{% endif %}" href="{% url 'vic-followup' %}">
+                  All Lenders
+                </a>
+              </li>
+              {% for lender in lenders %}
+              <li>
+                <a class="dropdown-item{% if lender == selected_lender %} active{% endif %}"
+                   href="{% url 'vic-followup' %}?lender={{ lender|urlencode }}">
+                  {{ lender }}
+                </a>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </th>
+      </tr>
+
+      <tr class="table-light">
+        <th class="text-white bg-primary">Days</th>
+        <th class="text-white bg-primary">No of Files</th>
+        <th class="text-white bg-primary">Turn Time %</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for row in bucket_data %}
+      <tr>
+        <td class="text-start">{{ row.label }}</td>
+        <td>{{ row.count }}</td>
+        <td>{{ row.percentage }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock vic_followup %}

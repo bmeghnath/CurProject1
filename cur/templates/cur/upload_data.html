@@ -1,0 +1,40 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+{% load group_tags %} 
+
+{% block upload_data %}
+{% if user|in_group:"Manager" or user|in_group:"TeamLead" or user.is_superuser %}
+<div class="container mt-4">
+    <h2>Upload Excel File</h2>
+    <form method="post" action="{% url 'upload_data' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="mb-3">
+            {{ form.file.label_tag }}
+            {{ form.file }}
+            {% if form.file.errors %}
+                <div class="text-danger">{{ form.file.errors }}</div>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">Upload Data</button>
+    </form>
+
+    {% if messages %}
+        <div class="messages mt-3">
+            <ul class="list-unstyled">
+                {% for message in messages %}
+                    <li class="alert alert-{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+{% else %}
+<div class="container my-5">
+<div class="alert alert-warning text-center">
+<h4>Access Denied</h4>
+<a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+</div>
+{% endif %}
+{% endblock upload_data %}

@@ -1,0 +1,43 @@
+{% extends "cur/bash.html" %}
+{% block data_entry_from_view %}
+<div class="container mt-4">
+  <h4 class="mb-3">Data Entry Form View Details  <i class="fa-solid fa-eye" style="color: #382bee;"></i></i></h4> 
+  <table class="table table-bordered table-sm table-responsive align-left">
+    <tbody>
+      <tr>
+        <th class="w-25 p-5">Order#:</th>
+        <td class="w-25 p-5">{{ order.Order_Number }}</td>               
+        <th class="w-25 p-5">Received Date:</th>
+        <td class="w-25 p-5">{{ order.Received_Date }}</td>
+        <th class="w-25 p-5">Lender:</th>
+        <td class="w-25 p-5">{{ order.Lender_Name }}</td>
+        <th class="w-25 p-5">Escrow Name:</th>
+        <td class="w-25 p-5">{{ order.Escrow_Name }}</td>
+      </tr>
+      
+      <tr>
+        <th class="w-25 p-5">Processor Name:</th>
+        <td class="w-25 p-5">{{ order.Processor_Name }}</td>
+        <th class="w-25 p-5">State:</th>
+        <td class="w-25 p-5">{{ order.State }}</td>
+        <th class="w-25 p-5">Completed Date:</th>
+        <td class="w-25 p-5">{{ order.Completed_Date }}</td>
+        <th class="w-25 p-5">Status:</th>
+        <td class="w-25 p-5">{{ order.Status }}</td>                   
+      </tr>
+      <tr>
+        <th class="w-25 p-5">File Worked Date:</th>
+        <td class="w-25 p-5">{{ order.File_Worked_Date }}</td>
+        <th class="w-25 p-5">Amount:</th>
+        <td class="w-25 p-5">{{ order.Amount }}</td>
+        <th class="w-25 p-5">Additional Amount:</th>
+        <td class="w-25 p-5">{{ order.Additional_Amount }}</td>
+        <th class="w-25 p-5">Comment:</th>
+        <td class="w-25 p-5">{{ order.Comment }}</td>        
+      </tr>
+      {# Add more rows as needed #}
+    </tbody>
+  </table>
+  <a href="{% url 'lists' %}" class="btn btn-secondary btn-sm">Back to List</a>
+</div>
+{% endblock data_entry_from_view %}

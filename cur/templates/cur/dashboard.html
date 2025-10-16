@@ -1,0 +1,52 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+
+{% block dashboard %}
+
+<!-- Chart.js -->
+<div class="container mt-3">
+<div class="card mb-3" style="max-width:600px;">
+  <div class="card-body">
+    <h6 class="card-title">Status Distribution</h6>
+    <canvas id="statusBarChart" width="600" height="300"></canvas>
+  </div>
+</div>
+
+
+<!-- expose Django context to global JS variables -->
+<script>
+  window.statusLabels = {{ status_labels|default:"[]" }};
+  window.statusData   = {{ status_data|default:"[]" }};
+</script>
+
+<!-- ensure Chart.js lib loads first (your bash.html probably loads it) -->
+<!-- then load your static script that actually draws the chart -->
+<script src="{% static 'cur/js/script.js' %}"></script>
+  
+  <!-- Dashboard.html month on month orders -->
+<div class="container table-responsive-sm mt-3">
+  
+<table class="table table-bordered table-sm small table-auto" style="table-layout: auto; width: auto; max-width: 100%;">
+  <h6>Lender-Wise Summary</h6>
+  <thead class="small">
+    <tr>
+      <th class="text-white bg-primary"><small>Lender</small></th>
+      {% for status in statuses %}<th class="text-white bg-primary"><small>{{ status }}</small></th>{% endfor %}
+      <th class="text-white bg-primary">Total</th>
+    </tr>
+  </thead>
+  <tbody class="small">
+    {% for row in rows %}
+      <tr>
+        <td>{{ row.lender }}</td>
+        {% for val in row.values %}<td>{{ val }}</td>{% endfor %}
+        <td>{{ row.total }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% endblock dashboard %}
+
+

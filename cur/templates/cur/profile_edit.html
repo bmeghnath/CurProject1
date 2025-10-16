@@ -1,0 +1,203 @@
+{% extends "cur/bash.html" %}
+{% load static %}
+
+{% block user_profile_edit %}
+<div class="container my-5">
+  <form method="post" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="row gy-4">
+      <!-- Profile Form Card -->
+      <div class="col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-header bg-white">
+            <h5 class="mb-0">Edit Profile</h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <!-- First Column -->
+              <div class="col-md-6">
+                <div class="form-floating mb-3">
+                  <input type="text" 
+                         class="form-control" 
+                         id="firstName" 
+                         name="first_name" 
+                         placeholder="First Name"
+                         value="{{ profile_user.first_name }}">
+                  <label for="firstName">First Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="text" 
+                         class="form-control" 
+                         id="username" 
+                         name="username" 
+                         placeholder="Username"
+                         value="{{ profile_user.username }}">
+                  <label for="username">Username</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="email" 
+                         class="form-control" 
+                         id="email" 
+                         name="email" 
+                         placeholder="Email"
+                         value="{{ profile_user.email }}">
+                  <label for="email">Email Address</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="tel" 
+                         class="form-control" 
+                         id="phone" 
+                         name="phone" 
+                         placeholder="Phone"
+                         value="{{ profile_user.profile.phone }}">
+                  <label for="phone">Phone</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="text" 
+                         class="form-control" 
+                         id="employeeNumber" 
+                         name="employee_number" 
+                         placeholder="Employee Number"
+                         value="{{ profile_user.profile.employee_number }}">
+                  <label for="employeeNumber">Employee Number</label>
+                </div>
+                <div class="row g-3">
+                  <div class="col-4 form-floating">
+                    <input type="text"
+                           class="form-control"
+                           id="zipcode"
+                           name="zipcode"
+                           placeholder="Zipcode"
+                           value="{{ profile_user.profile.zipcode }}">
+                    <label for="zipcode">Zipcode</label>
+                  </div>
+                  <div class="col-4 form-floating">
+                    <input type="text"
+                           class="form-control"
+                           id="city"
+                           name="city"
+                           placeholder="City"
+                           value="{{ profile_user.profile.city }}">
+                    <label for="city">City</label>
+                  </div>
+                  <div class="col-4 form-floating">
+                    <input type="text"
+                           class="form-control"
+                           id="county"
+                           name="county"
+                           placeholder="County"
+                           value="{{ profile_user.profile.county }}">
+                    <label for="county">County</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Second Column -->
+              <div class="col-md-6">
+                <div class="form-floating mb-3">
+                  <input type="text" 
+                         class="form-control" 
+                         id="lastName" 
+                         name="last_name" 
+                         placeholder="Last Name"
+                         value="{{ profile_user.last_name }}">
+                  <label for="lastName">Last Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="password" 
+                         class="form-control" 
+                         id="password" 
+                         name="password" 
+                         placeholder="Password"
+                         value=****************>
+                  <label for="password">Password</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="email" 
+                         class="form-control" 
+                         id="altEmail" 
+                         name="alternate_email" 
+                         placeholder="Alternate Email"
+                         value="{{ profile_user.profile.alternate_email }}">
+                  <label for="altEmail">Alternate Email</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="tel" 
+                         class="form-control" 
+                         id="altPhone" 
+                         name="alternate_phone" 
+                         placeholder="Alternate Phone"
+                         value="{{ profile_user.profile.alternate_phone }}">
+                  <label for="altPhone">Alternate Phone</label>
+                </div>
+<div class="form-floating mb-3">
+  <select
+    class="form-select"
+    id="designation"
+    name="designation"
+    aria-label="Designation"
+  >
+    <option value="Manager"
+      {% if profile_user.profile.designation == "Manager" %}selected{% endif %}
+    >Manager</option>
+    <option value="TeamLead"
+      {% if profile_user.profile.designation == "TeamLead" %}selected{% endif %}
+    >Team Lead</option>
+    <option value="Executive"
+      {% if profile_user.profile.designation == "Executive" %}selected{% endif %}
+    >Executive</option>
+  </select>
+  <label for="designation">Designation</label>
+</div>
+                <div class="form-floating mb-3">
+                  <input type="text" 
+                         class="form-control" 
+                         id="state" 
+                         name="state" 
+                         placeholder="State"
+                         value="{{ profile_user.profile.state }}">
+                  <label for="state">State</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end">
+              <button type="submit" class="btn btn-success px-4">Update Profile</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Card & Avatar Upload -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm text-center">
+          <div class="card-body">
+            <div class="position-relative mx-auto mb-3" style="width: 150px; height: 150px;">
+              {% if profile_user.profile.image and profile_user.profile.image.url %}
+              <img id="profilePreview"
+                   src="{{ profile_user.profile.image.url }}"
+                   class="rounded-circle w-100 h-100 border"
+                   alt="User Image">
+              {% else %}
+              <img id="profilePreview"
+                   src="{% static 'cur/images/user_Img.png' %}"                 
+                   class="rounded-circle w-100 h-100 border"
+                   alt="User Image">
+              {% endif %}
+              <input type="file"
+                     name="image"
+                     id="imageInput"
+                     accept="image/*"
+                     style="opacity: 0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer;">
+            </div>
+            <h5 class="card-title mb-1">{{ profile_user.first_name }} {{ profile_user.last_name }}</h5>
+            <p class="text-muted small mb-3">{{ profile_user.profile.designation }}</p>
+            <button class="btn btn-outline-danger btn-sm">Deactivate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock user_profile_edit %}
